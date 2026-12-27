@@ -20,7 +20,7 @@ export function tienda({estado, precioGorgona}) {
   for (const [k, o] of Object.entries(OBRAS)) {
     const a = document.createElement('article'); a.className = 'obra ' + k; a.dataset.obra = k;
     a.innerHTML = `<div class="foto"><img src="${foto(k, piedra)}" alt="${o.alt}" width="1024" height="1280" loading="lazy" decoding="async"></div>
-      <div class="datos"><h3>${o.n}</h3><p class="precio"></p><p class="que">${o.d}</p><p class="mide">${o.m}. Pesa unos ${o.kg} kg.</p><button class="segundo">Añadir <span class="oculto">${o.n}</span> a la bolsa</button></div>`;
+      <div class="datos"><h3>${o.n}</h3><p class="precio"></p><p class="que">${o.d} ${o.m}.</p><button class="segundo">Añadir <span class="oculto">${o.n} a la bolsa</span></button></div>`;
     $('button', a).onclick = () => mete({obra: k, n: o.n, piedra: estado.piedra, l: [PIEDRAS[estado.piedra].n, o.m], precio: o.p + EXTRA[estado.piedra], foto: foto(k, estado.piedra), kg: o.kg, dias: 14});
     caja.append(a);
   }

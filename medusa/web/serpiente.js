@@ -26,7 +26,7 @@ export function malla(K,L,q=1){const{lu,lv,P,N,T}=K,pos=[],nor=[],tan=[],au=[],i
   for(let j=0;j<m;j++){const a=b0+j,c=2*j;ix.push(a,c+1,a+1,a,c,c+1,a+1,c+1,c+2);}
   const g=new THREE.BufferGeometry(),A=(k,a,n)=>g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(a),n));A('position',pos,3);A('normal',nor,3);A('aT',tan,3);A('aU',au,4);g.setIndex(ix);g.boundingSphere=new THREE.Sphere(new THREE.Vector3(),50);return g;}
 export const VCOM=`
-attribute vec3 aT;attribute vec4 aU;uniform highp sampler2D uCam;uniform float uL;
+attribute vec3 aT;attribute vec4 aU;uniform highp sampler2D uCam;uniform float uL,uCorte;float fino(){return mix(.40,1.,smoothstep(0.,.62,uCorte-aU.x));}
 vec4 lee(highp sampler2D t,int f,float q){int i=int(floor(q));return mix(texelFetch(t,ivec2(i,f),0),texelFetch(t,ivec2(min(i+1,${NP-1}),f),0),q-float(i));}
 float qd(float d){return d<${DF.toFixed(3)}?d*${(NF/DF).toFixed(3)}:${NF}.+(d-${DF.toFixed(3)})/(uL-${DF.toFixed(3)})*${NR}.;}
 vec4 gP,gU;mat3 gM;void marco(highp sampler2D t){float q=clamp(qd(aU.x),0.,${NP-1}.);gP=lee(t,0,q);vec3 T=normalize(lee(t,1,q).xyz);gU=lee(t,2,q);vec3 U=normalize(gU.xyz-T*dot(gU.xyz,T));gM=mat3(cross(U,T),U,T);}
@@ -35,14 +35,14 @@ export const ruidoGL=`float hx(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p
 vec3 tri(sampler2D t,vec3 p,vec3 n,float e){vec3 w=pow(abs(n),vec3(5.));w/=w.x+w.y+w.z;return texture2D(t,p.zy*e+.13).rgb*w.x+texture2D(t,p.xz*e).rgb*w.y+texture2D(t,p.xy*e+.37).rgb*w.z;}`;
 export function serpiente(K,{L,veta,foco}){
   const dat=()=>{const t=new THREE.DataTexture(new Float32Array(NP*3*4),NP,3,THREE.RGBAFormat,THREE.FloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;t.needsUpdate=true;return t;};
-  const cam=dat(),des=dat(),u={uCam:{value:cam},uDes:{value:des},uL:{value:L},uCn:{value:K.cn},uCd:{value:K.cd},uBn:{value:K.bn},uBd:{value:K.bd},uM:{value:veta},uM2:{value:veta},uMz:{value:1},uFr:{value:9},uLat:{value:.62},uGr:{value:new THREE.Color('#f0bd76')},uAcc:{value:new THREE.Color('#7fe3a6')},uDedo:{value:new THREE.Vector3(-9,.1,0)},uT:{value:0},uAO:{value:0},uSue:{value:0},...foco.u};
+  const cam=dat(),des=dat(),u={uCam:{value:cam},uDes:{value:des},uL:{value:L},uCn:{value:K.cn},uCd:{value:K.cd},uBn:{value:K.bn},uBd:{value:K.bd},uM:{value:veta},uM2:{value:veta},uMz:{value:1},uFr:{value:9},uLat:{value:.62},uGr:{value:new THREE.Color('#f0bd76')},uAcc:{value:new THREE.Color('#7fe3a6')},uDedo:{value:new THREE.Vector3(-9,.1,0)},uCorte:{value:99},uPie:{value:0},uT:{value:0},uAO:{value:0},uSue:{value:0},...foco.u};
   const m=new THREE.MeshPhysicalMaterial({color:'#fff',roughness:.4,metalness:0,clearcoat:1,clearcoatRoughness:.2});
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+VCOM+'uniform highp sampler2D uDes;varying vec3 vB,vNb,vTv,vW;varying vec4 vU;varying vec2 vEn;')
       .replace('#include <beginnormal_vertex>','marco(uDes);vB=gP.xyz+gM*position;vNb=gM*normal;marco(uCam);vec3 objectNormal=gM*normal;vTv=normalize(normalMatrix*(gM*aT));vU=aU;vEn=vec2(gP.w,gU.w);')
-      .replace('#include <begin_vertex>','vec3 transformed=gP.xyz+gM*position;vW=transformed;');
+      .replace('#include <begin_vertex>','vec3 transformed=gP.xyz+gM*position*fino();vW=transformed;');
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-uniform sampler2D uCn,uCd,uBn,uBd,uM,uM2;uniform float uMz,uFr,uLat,uT,uAO,uSue;uniform vec3 uGr,uAcc,uDedo;varying vec3 vB,vNb,vTv,vW;varying vec4 vU;varying vec2 vEn;${foco.g}${ruidoGL}
+uniform sampler2D uCn,uCd,uBn,uBd,uM,uM2;uniform float uMz,uFr,uLat,uT,uAO,uSue;uniform vec3 uGr,uAcc,uDedo;uniform float uCorte,uPie;varying vec3 vB,vNb,vTv,vW;varying vec4 vU;varying vec2 vEn;${foco.g}${ruidoGL}
 float gAO=1.,gBor=0.,gLat=0.,gPet=0.,gMar=0.,gD=1.,gR=.5,gLod=0.;vec3 gN;`)
     .replace('#include <map_fragment>',`
   float mh=smoothstep(-.21,-.12,vU.w);vec2 uh=vec2(vU.y,max(vU.z,0.)),ub=vec2(vU.y,vU.w/${LZ});
@@ -50,15 +50,16 @@ float gAO=1.,gBor=0.,gLat=0.,gPet=0.,gMar=0.,gD=1.,gR=.5,gLod=0.;vec3 gN;`)
   vec2 fw=fwidth(ub*vec2(1536.,1024.));gLod=max(0.,log2(max(fw.x,fw.y)));
   gN.xy=tn.xy*2.-1.;gN.z=sqrt(max(.02,1.-dot(gN.xy,gN.xy)));gAO=tn.z;gD=td.x;gR=td.y;
   float ds=vU.x-(vU.x<${(LH+.0001).toFixed(4)}?max(0.,vU.w)*${LH}:0.);
+  if(ds>uCorte)discard;float gTre=uPie*(1.-smoothstep(.0,.03,uCorte-ds+(gR-.5)*.09+(nx(vec2(vU.y*9.,ds*16.))-.5)*.12-.24*uPie));float gSal=mix(mix(.02,.5,uPie),1.,smoothstep(0.,mix(.15,.06,uPie),uCorte-ds));
   float ru=(gR-.5)*.050+(nx(vec2(vU.y*70.,vU.w*22.))-.5)*.030+(1.-gD)*.012;float fr=ds+ru-uFr;gPet=smoothstep(0.,.006,fr);gBor=exp(-fr*fr/.00011)*step(uFr,8.9);
   float dd=ds-uDedo.x+(gR-.5)*.03;float dedo=uDedo.z*exp(-dd*dd/(uDedo.y*uDedo.y))*(.55+.45*sin(gR*40.+uT*5.))*smoothstep(.10,.5,gD);
-  gLat=1.-smoothstep(-.004,.004,ds-uLat);float met=max(gPet*gLat,dedo);gMar=gPet*(1.-gLat);
+  gLat=1.-smoothstep(-.004,.004,ds-uLat);float met=max(gPet*gLat,dedo);gMar=max(gPet*(1.-gLat),gTre);
   float su=1.-smoothstep(.04,.36,gD),fi=smoothstep(.10,.30,gD)*(1.-smoothstep(.30,.62,gD));
   vec3 al=mix(tri(uM,vB,vNb,2.1),tri(uM2,vB,vNb,2.1),uMz);al=pow(al,vec3(2.2));
   float ti=nx(vec2(vU.y*9.,vU.w*3.));vec3 pi=mix(vec3(.0052,.0050,.0048),vec3(.0135,.0112,.0086),ti*.6+gR*.4);pi+=vec3(.030,.026,.021)*fi*.55;pi=mix(pi,vec3(.0035,.0028,.0024),su);pi=mix(pi,vec3(.030,.022,.012),smoothstep(.74,.92,abs(vU.y*2.-1.))*.7*(1.-su));
   vec3 or=uGr*mix(.90,1.06,gR);or=mix(vec3(.052,.021,.007),or,smoothstep(.02,.40,gD));or*=mix(.62,1.,smoothstep(.15,.85,gAO));
   vec3 ma=al*mix(.62,1.,smoothstep(.0,.45,gD));
-  diffuseColor.rgb=mix(mix(pi,ma,gMar),or,met);`)
+  diffuseColor.rgb=mix(mix(pi,ma,gMar),or,met);gAO*=gSal;`)
     .replace('#include <roughnessmap_fragment>',`float mi=(nx(vec2(vU.y*900.,vU.w*140.))-.5);float rP=.30+.12*(gR-.5)+.26*su+mi*.08,rO=.205+.09*(gR-.5)+.32*su+mi*.06,rM=.30+.16*su;float roughnessFactor=mix(mix(rP,rM,gMar),rO,met)+min(.16,gLod*.035);`)
     .replace('#include <metalnessmap_fragment>','float metalnessFactor=met;')
     .replace('#include <normal_fragment_maps>',`{vec3 n0=normal,t=normalize(vTv-n0*dot(vTv,n0)),b=cross(n0,t);float k=mix(1.,.72,gMar);normal=normalize(t*gN.x*k+b*gN.y*k+n0*gN.z);}`)
@@ -66,12 +67,12 @@ float gAO=1.,gBor=0.,gLat=0.,gPet=0.,gMar=0.,gD=1.,gR=.5,gLod=0.;vec3 gN;`)
     .replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
   material.clearcoat=mix(mix(1.-su*.9,.30*(1.-su),gMar),.0,met);material.clearcoatRoughness=mix(.11+.09*gR,.14,gMar)+min(.2,gLod*.04);`)
     .replace('#include <emissivemap_fragment>',`totalEmissiveRadiance+=(mix(vec3(1.9,.62,.10),uAcc*.9,.25*(1.-gLat)))*gBor*(.25+1.5*su)*1.3;`)
-    .replace('#include <aomap_fragment>',`{float a=gAO;vec3 nw=normalize(vNb);float en=vEn.x*uAO;float jun=mix(1.,mix(1.,.16,pow(abs(nw.y),2.2)*(nw.y>0.?vEn.y:1.)),en);a*=jun;float su2=uSue*(1.-smoothstep(.02,.12,vW.y));a*=1.-su2*.72;
-  reflectedLight.indirectDiffuse*=a*a*.55+a*.45;float se=clamp(pow(max(dot(normal,geometryViewDir),0.)+a,exp2(-16.*material.roughness-1.))-1.+a,0.,1.);reflectedLight.indirectSpecular*=mix(se,1.,.10);reflectedLight.directDiffuse*=mix(.35,1.,a);reflectedLight.directSpecular*=mix(.12,1.,a);clearcoatSpecularIndirect*=se;clearcoatSpecularDirect*=mix(.12,1.,a);
+    .replace('#include <aomap_fragment>',`{float a=gAO,gSalV=mix(mix(.02,.5,uPie),1.,smoothstep(0.,mix(.15,.06,uPie),uCorte-vU.x));vec3 nw=normalize(vNb);float en=vEn.x*uAO;float jun=mix(1.,mix(1.,.16,pow(abs(nw.y),2.2)*(nw.y>0.?vEn.y:1.)),en);a*=jun;float su2=uSue*(1.-smoothstep(.02,.12,vW.y));a*=1.-su2*.72;
+  reflectedLight.indirectDiffuse*=a*a*.55+a*.45;float se=gSalV*clamp(pow(max(dot(normal,geometryViewDir),0.)+a,exp2(-16.*material.roughness-1.))-1.+a,0.,1.);reflectedLight.indirectSpecular*=mix(se,1.,.10);reflectedLight.directDiffuse*=mix(.35,1.,a);reflectedLight.directSpecular*=mix(.12,1.,a);clearcoatSpecularIndirect*=se;clearcoatSpecularDirect*=mix(.12,1.,a);
   if(gMar>.01){reflectedLight.indirectDiffuse+=al*gMar*vec3(.045,.038,.030)*(1.-a*.5);}}`)
     .replace('#include <opaque_fragment>','#include <opaque_fragment>\ngl_FragColor.a=foco(vViewPosition.z);');};
   const g=malla(K,L),o=new THREE.Mesh(g,m);o.frustumCulled=false;o.receiveShadow=true;const li0=new THREE.Mesh(malla(K,L,6),new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false}));li0.frustumCulled=false;li0.castShadow=true;
-  const dp=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});dp.onBeforeCompile=s=>{Object.assign(s.uniforms,{uCam:u.uCam,uL:u.uL});s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+VCOM).replace('#include <begin_vertex>','marco(uCam);vec3 transformed=gP.xyz+gM*position;');};li0.customDepthMaterial=dp;
+  const dp=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});dp.onBeforeCompile=s=>{Object.assign(s.uniforms,{uCam:u.uCam,uL:u.uL,uCorte:u.uCorte});s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+VCOM).replace('#include <begin_vertex>','marco(uCam);vec3 transformed=gP.xyz+gM*position*fino();');};li0.customDepthMaterial=dp;
   // ojos
   const cab=new THREE.Group();cab.matrixAutoUpdate=false;const uo={uCol:{value:new THREE.Color('#38d94f')},uCie:{value:0},uPu:{value:.24},uGem:{value:0},uMir:{value:new THREE.Vector2()},uT:u.uT,...foco.u};
   for(let k=0;k<2;k++){const q=K.oj.slice(k*7,k*7+7),mo=new THREE.MeshPhysicalMaterial({color:'#000',roughness:.12,clearcoat:1,clearcoatRoughness:.02}),e=new THREE.Mesh(new THREE.SphereGeometry(q[6]*LH,48,32),mo);e.position.set(q[0]*LH,q[1]*LH,q[2]*LH);
