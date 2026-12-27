@@ -34,11 +34,15 @@ Mezclan el estilo de «ritmo» con el de un TikTok de referencia: luz líquida, 
 | 24 | Mirar al cielo es ver el pasado |
 | 25 | Una IA sabe cómo acaba la rima antes de escribirla |
 | 26 | Claude diseña en 3D: lo describes y lo imprimes |
+| 27 | Deja de pagarle a una agencia de viajes: Claude organiza, tú reservas. Final con EXORION |
+| 28 | Gymshark épico (no es un anuncio oficial) |
 
 ### Cómo se hace uno
 
 1. La película se escribe en `pel/NN.js`: escenas, tiempos y transiciones.
 2. `node rinde.js NN hoja "1,4,8" 3 300` saca una hoja de muestra.
 3. `bash monte.sh "NN"` crea el sonido a partir de los golpes y letras de la imagen, renderiza y une.
+
+Las escenas 3D de los vídeos 27 y 28 (gimnasio, barra, roca, logo y Japón) salen de `epico.py`. El trazado del logo de Gymshark y el mapa del mundo no están en el repositorio.
 
 Los objetos 3D (mancuerna, cursor, cartucho, reactor y destello) salen de `h3d.py` con Blender.
