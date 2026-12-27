@@ -14,21 +14,26 @@ Mezclan el estilo de «ritmo» con el de un TikTok de referencia: luz líquida, 
 
 | N.º | Tema |
 | --- | --- |
-| 01 | Una web desde una frase (sin terminar: cambio de rumbo) |
-| 02 | Claude Code (sin terminar: cambio de rumbo) |
+| 01 | Una web desde una frase |
+| 02 | Claude Code |
 | 03 | Jarvis |
 | 04 | Gymshark (no es un anuncio oficial) |
 | 05 | Opus 5.6 piensa |
-| 06 | Agentes (sin terminar: cambio de rumbo) |
+| 06 | Agentes |
 | 07 | Artifacts: pides un juego y lo juegas |
-| 08 | Conectores (sin terminar: cambio de rumbo) |
-| 09 | Claude en Chrome (sin terminar: cambio de rumbo) |
+| 08 | Conectores |
+| 09 | Claude en Chrome |
 | 10 | Datos |
 | 11 | Mientras duermes |
 | 12 | [[Web de Medusa|Medusa]] |
 | 13 | Todo esto salió de una conversación |
 | 14 | El agujero negro |
-| 15 | Skills (sin terminar: cambio de rumbo) |
+| 15 | Skills |
+| 22 | Un millón, mil millones y un billón, en segundos |
+| 23 | Tu móvil contra el ordenador del Apolo 11 |
+| 24 | Mirar al cielo es ver el pasado |
+| 25 | Una IA sabe cómo acaba la rima antes de escribirla |
+| 26 | Claude diseña en 3D: lo describes y lo imprimes |
 
 ### Cómo se hace uno
 

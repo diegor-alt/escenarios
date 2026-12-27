@@ -1,8 +1,11 @@
 ---
-estado: en curso
+estado: parada
 tags: [video, negocio]
 ---
 # Serie para negocios
+
+> [!info] Parada
+> Los vídeos van sobre Claude, internet y curiosidades para todo el mundo ([[Espacio y motion]]). De esta serie solo se terminó el de coches.
 
 Idea: el vídeo engancha a cualquiera por lo bonito, y el dueño del negocio se reconoce en el problema. Código en `motion/v15`, vídeos 16 a 21.
 
