@@ -1,0 +1,20 @@
+{
+ "serpiente.js": [
+  ["const q=K.oj.subarray(k*7,k*7+7)", "const q=K.oj.slice(k*7,k*7+7)"]
+ ],
+ "app.js": [
+  ["  if (T && (escenaVisible || estaba) && !enMesa) {\n", "  barra.classList.toggle('sombra', !pag && s > 4.5 && s < 7.6 && !barra.classList.contains('conmenu'));\n  if (T && (escenaVisible || estaba) && !enMesa) {\n"],
+  ["ponPiedra('macael', true); mide();\n(async () => {\n", "ponPiedra('macael', true); mide();\n// si la página se renueva mientras alguien la usa, vuelve al mismo sitio, con la misma piedra, la bolsa y lo que había escrito\nconst hot = window.claude?.hot; let previo = {};\nhot?.snapshot(() => ({y: scrollY / alto, piedra: estado.piedra, tam: estado.tam, metal: estado.metal, tienda: tda.guarda()}));\nconst repon = () => { const d = previo; if (d.tienda) tda.repon(d.tienda); $(`[data-tam=\"${+d.tam || 0}\"]`)?.click(); if (d.y > 0) scrollTo({top: d.y * alto, behavior: 'instant'}); };\nconst repon3 = () => { const d = previo; if (d.piedra !== estado.piedra && Object.hasOwn(PIEDRAS, d.piedra ?? '')) ponPiedra(d.piedra, false, innerWidth / 2, innerHeight / 2); if (d.metal !== estado.metal) $$('[data-metal]').find(b => b.dataset.metal === d.metal)?.click(); };\nconst arranca = async d => {\n  previo = d || {};\n"],
+  ["  avance(.7); mide(); requestAnimationFrame(cuadro);", "  avance(.7); mide(); repon(); requestAnimationFrame(cuadro);"],
+  ["tda.pon(M); } catch (e) { console.warn('lavabo sin WebGL', e); }", "tda.pon(M); } catch (e) { console.warn('lavabo sin WebGL', e); } repon3();"],
+  ["if (enMesa) M.mide(); }, 120); });\n})();", "if (enMesa) M.mide(); }, 120); });\n};\nhot?.ready ? hot.ready(arranca) : arranca(hot?.data);"]
+ ],
+ "tienda.js": [
+  ["const foto = (o, k) => `img/${o}-${k}.webp`;\n", "const foto = (o, k) => `img/${o}-${k}.webp`, limpio = t => String(t).replace(/[&<>\"']/g, c => `&#${c.charCodeAt(0)};`);\n"],
+  ["li.innerHTML = `<img alt=\"\" src=\"${p.foto}\"><div><b>${p.n}</b><p>${p.l.join('<br>')}</p><button>Quitar<span class=\"oculto\"> ${p.n}</span></button></div>", "li.innerHTML = `<img alt=\"\" src=\"${limpio(p.foto)}\"><div><b>${limpio(p.n)}</b><p>${p.l.map(limpio).join('<br>')}</p><button>Quitar<span class=\"oculto\"> ${limpio(p.n)}</span></button></div>"],
+  ["piedra() { precios(); pintaMedida(); }, retrato: null, retratoGorgona: null};", "piedra() { precios(); pintaMedida(); }, retrato: null, retratoGorgona: null,\n    guarda: () => ({Q: {...Q}, bolsa: estado.bolsa, paso, abierto: cajon.classList.contains('abre'), entrega, pago, campos: Object.fromEntries($$('#fEntrega .campo input').map(c => [c.id, c.value]))}),\n    repon(d) {\n      for (const k in Q) if (typeof d.Q?.[k] === typeof Q[k]) Q[k] = d.Q[k]; pintaMedida(); if (Array.isArray(d.bolsa)) { estado.bolsa = d.bolsa.filter(p => p?.n && p.precio > 0 && Array.isArray(p.l)); pintaBolsa(); }\n      for (const k in d.campos) { const c = document.getElementById(k); if (c) c.value = d.campos[k]; }\n      for (const [n, v] of [['entrega', d.entrega], ['pago', d.pago]]) { const r = $$(`[name=${n}]`).find(e => e.value === v); if (r) { r.checked = true; r.onchange(); } }\n      if (d.abierto && Object.hasOwn(TITULO, d.paso) && (estado.bolsa.length || d.paso === 'bolsa')) { va(d.paso, false); abre(true); }\n    }};"]
+ ],
+ "index.html": [
+  ["<meta name=\"claude:search\" content=\"Web de muestra de una marca de mármol: Medusa cobra vida, se vuelve piedra al tocarla y su serpiente se convierte en un lavabo a medida.\">", "<meta name=\"claude:search\" content=\"Web de muestra de una tienda de lavabos de mármol inspirada en Medusa. Al bajar con el dedo o la rueda, la diosa se vuelve piedra y una serpiente negra sale de su pelo, se baña en latón, cruza la página y se enrosca hasta ser un lavabo que se gira en 3D. Se elige entre cinco mármoles, tres metales y tres tamaños, se diseña otro a medida y se hace una compra de prueba. Fondos oscuros o de piedra, estilo de película; sirve de ejemplo de página de producto en 3D con configurador.\">"]
+ ]
+}

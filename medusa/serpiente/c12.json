@@ -1,0 +1,5 @@
+{
+ "app.js": [
+  ["pinta$(); tda.piedra(); M?.tinta(p.t); if (primera) return;\n", "pinta$(); tda.piedra(); M?.tinta(p.t); if (primera) return; tocada = true; $('#toca').classList.remove('si');\n"]
+ ]
+}

@@ -1,0 +1,4 @@
+file '/home/user/motion/tr/ritmo0.mp4'
+file '/home/user/motion/tr/ritmo1.mp4'
+file '/home/user/motion/tr/ritmo2.mp4'
+file '/home/user/motion/tr/ritmo3.mp4'

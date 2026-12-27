@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Medusa: lavabos de mármol</title>
+<meta name="claude:search" content="Web de muestra de una tienda de lavabos de mármol inspirada en Medusa. Al bajar con el dedo o la rueda, la diosa se vuelve piedra y una serpiente negra sale de su pelo, se baña en latón, cruza la página y se enrosca hasta ser un lavabo que se gira en 3D. Se elige entre cinco mármoles, tres metales y tres tamaños, se diseña otro a medida y se hace una compra de prueba. Fondos oscuros o de piedra, estilo de película; sirve de ejemplo de página de producto en 3D con configurador.">
+<meta name="description" content="Lavabos tallados de un solo bloque de mármol. Elige la piedra, míralos en 3D o diseña el tuyo a medida.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b120e">
+<link rel="stylesheet" href="estilo.css">
+<link rel="modulepreload" href="three.module.min.js">
+<link rel="modulepreload" href="viaje.js">
+</head>
+<body data-piedra="macael">
+<a class="salto" href="#familia">Ir a los lavabos</a>
+<div id="carga" aria-hidden="true"><span>Medusa</span><i></i></div>
+
+<header class="barra">
+  <a href="#portada" class="marca" id="marca">Medusa</a>
+  <nav aria-label="Principal"><a href="#ficha" data-ir="ficha">Gorgona</a><a href="#familia">La familia</a><a href="#medida">A medida</a><a href="#obrador">El taller</a></nav>
+  <button class="abreMenu" id="abreMenu" aria-expanded="false" aria-controls="menu">Menú</button>
+  <button class="bolsa" id="abreBolsa" aria-label="Abrir la bolsa"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg><b id="cuenta">0</b></button>
+</header>
+<div class="menu" id="menu" inert>
+  <nav aria-label="Menú"><a href="#ficha" data-ir="ficha">Gorgona</a><a href="#familia">La familia</a><a href="#medida">A medida</a><a href="#obrador">El taller</a><a href="#dudas">Dudas</a></nav>
+</div>
+
+<main>
+<section id="portada" class="tramo" aria-label="Medusa y el lavabo Gorgona">
+  <div class="fijo" id="sitioPieza">
+    <canvas id="taller" role="img" aria-label="Retrato de Medusa con serpientes vivas por pelo. Al bajar se vuelve mármol, una serpiente se escapa y acaba convertida en un lavabo."></canvas>
+    <p class="toca" id="toca"><span></span>Tócala</p>
+    <div class="pie" id="pieHeroe">
+      <h1>Todo lo que mira<br>se vuelve piedra.</h1>
+      <div class="piedras" data-piedras></div>
+      <p class="nombre"><b data-nombre>Blanco Macael</b> <span data-lugar>Almería</span></p>
+      <i class="baja" aria-hidden="true"></i>
+    </div>
+    <p class="frase" id="f1">Ni la piel, ni la tela,<br>ni las serpientes<br class="mv"> se salvan.</p>
+    <p class="frase alta" id="f2">Menos una.</p>
+    <p class="frase alta" id="f3">Ni esa.</p>
+    <div class="casa" id="casa">
+      <p class="sobre">La pieza de la casa</p>
+      <h2>Gorgona</h2>
+      <p>Lavabo de mármol macizo con grifo de latón, desde 3.400 €</p>
+      <div class="dos"><button class="principal" id="personaliza">Personalízala</button><button class="vuelve" id="vuelve">Volver a Medusa</button></div>
+    </div>
+    <div class="ficha" id="ficha">
+      <div class="vistas" role="group" aria-label="Vistas"><button data-vista="frente" aria-pressed="true">Frente</button><button data-vista="lado">Lado</button><button data-vista="arriba">Arriba</button><button data-vista="grifo">Grifo</button></div>
+      <div class="caja">
+        <div class="titulo"><h2>Gorgona</h2><p class="precio" id="precio">3.900 €</p></div>
+        <p class="que">Lavabo tallado en un solo bloque. El cuello de la serpiente es el grifo.</p>
+        <div class="fila"><div class="piedras" data-piedras></div></div>
+        <p class="nombre"><b data-nombre>Blanco Macael</b> <span data-lugar>Almería</span></p>
+        <div class="fila doble">
+          <div class="tam" role="group" aria-label="Diámetro"><button data-tam="42">42 cm</button><button data-tam="48" aria-pressed="true">48 cm</button><button data-tam="56">56 cm</button></div>
+          <div class="metal" role="group" aria-label="Grifo"><button data-metal="laton" aria-pressed="true" aria-label="Latón pulido"></button><button data-metal="negro" aria-label="Bronce negro"></button><button data-metal="niquel" aria-label="Níquel"></button></div>
+        </div>
+        <button class="principal" id="anade">Añadir a la bolsa</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="familia" class="hojaweb" aria-labelledby="tFamilia">
+  <header class="entrada"><h2 id="tFamilia">Medusa tenía familia.</h2><p>Cuatro lavabos más, cada uno de un solo bloque. Cambia la piedra y cambian todos.</p></header>
+  <div id="obras"></div>
+  <div class="paleta" id="paleta"><div class="piedras" data-piedras></div></div>
+</section>
+
+<section id="medida" class="hojaweb" aria-labelledby="tMedida">
+  <div class="mesa" id="mesa"><svg id="cotas" aria-hidden="true"></svg></div>
+  <div class="mandos">
+    <h2 id="tMedida">O dinos tú el tamaño.</h2>
+    <p class="intro">Lo ves en la piedra que elijas, con sus medidas y su precio.</p>
+    <div class="tam ancha" role="group" aria-label="Forma"><button data-forma="redondo">Redondo</button><button data-forma="ovalado">Ovalado</button><button data-forma="recto">Recto</button></div>
+    <label class="reg"><span id="rotAn">Ancho</span><output id="oAn" for="rAn">60 cm</output><input type="range" id="rAn" min="36" max="120" value="60"></label>
+    <label class="reg" id="regFo"><span>Fondo</span><output id="oFo" for="rFo">40 cm</output><input type="range" id="rFo" min="30" max="60" value="40"></label>
+    <label class="reg"><span>Alto</span><output id="oAl" for="rAl">14 cm</output><input type="range" id="rAl" min="10" max="24" value="14"></label>
+    <div class="tam ancha" role="group" aria-label="Acabado"><button data-acabado="pulido">Pulido</button><button data-acabado="apomazado">Apomazado</button><button data-acabado="abujardado">Abujardado</button></div>
+    <div class="piedras" data-piedras></div>
+    <p class="nombre"><b data-nombre>Blanco Macael</b> <span data-lugar>Almería</span></p>
+    <p class="peso" id="mPeso"></p>
+    <div class="cierra"><p class="precio" id="mPrecio" aria-live="polite"></p><button class="principal" id="pideMedida">Añadir a la bolsa</button></div>
+  </div>
+</section>
+
+<section id="obrador" class="hojaweb" aria-labelledby="tObrador">
+  <header class="entrada"><h2 id="tObrador">Del bloque a tu baño en catorce días.</h2></header>
+  <ol class="dias">
+    <li><img src="img/taller-1.webp" alt="Bloques de mármol blanco recién cortados" width="768" height="960" loading="lazy" decoding="async"><b>Día 2</b><p>Te mandamos la foto de tu bloque. Si la veta no te gusta, buscamos otro.</p></li>
+    <li><img src="img/taller-2.webp" alt="Una mano limpia el polvo de unas escamas recién talladas en mármol" width="768" height="960" loading="lazy" decoding="async"><b>Día 7</b><p>La máquina quita lo gordo. Las escamas se hacen a mano.</p></li>
+    <li><img src="img/taller-3.webp" alt="Una mano pule el mármol mojado" width="768" height="960" loading="lazy" decoding="async"><b>Día 11</b><p>Siete pasadas de pulido con agua y un sellado contra las manchas.</p></li>
+    <li><img src="img/taller-4.webp" alt="Lavabo de mármol dentro de una caja de madera con paja" width="768" height="960" loading="lazy" decoding="async"><b>Día 14</b><p>Sale en su caja de madera, asegurado hasta tu puerta.</p></li>
+  </ol>
+</section>
+
+<section id="dudas" class="hojaweb" aria-labelledby="tDudas">
+  <h2 id="tDudas">Lo que siempre nos preguntan</h2>
+  <div class="preguntas">
+    <details><summary>¿Se mancha el mármol?</summary><p>Puede. El vino, el limón y la lejía lo atacan. Va sellado de fábrica: límpialo con jabón neutro y vuelve a sellarlo una vez al año.</p></details>
+    <details><summary>¿Aguantará mi mueble?</summary><p>Un lavabo de encimera pesa entre 25 y 60 kilos. Casi cualquier mueble anclado a la pared lo aguanta. Perseo va directo al suelo.</p></details>
+    <details><summary>¿La veta será como en la foto?</summary><p>Parecida, nunca igual. Por eso te enseñamos tu bloque antes de cortarlo y decides tú.</p></details>
+    <details><summary>¿Cómo se paga?</summary><p>La mitad al pedirlo y la otra mitad cuando sale del taller.</p></details>
+  </div>
+</section>
+</main>
+<footer class="fin"><p class="gran" aria-hidden="true">Medusa</p><p>Mármol y piedra natural, tallada por encargo.</p><p class="nota">Web de muestra: la marca, las piezas, las fotos y los precios son de ejemplo.</p></footer>
+
+<aside class="cajon" id="cajon" role="dialog" aria-modal="true" aria-labelledby="tCajon" aria-hidden="true" inert>
+  <div class="velo" data-cierra></div>
+  <div class="lamina" aria-hidden="true"><img src="img/caja.jpg" alt="" width="896" height="1216" loading="lazy" decoding="async"></div>
+  <div class="hoja">
+    <div class="cab"><h2 id="tCajon" tabindex="-1">Tu bolsa</h2><button data-cierra>Cerrar</button></div>
+    <i id="avance" aria-hidden="true" hidden></i>
+    <div data-paso="bolsa">
+      <ul id="lineas"></ul>
+      <p class="vacia" id="vacia">Aún no hay piedra aquí dentro.</p>
+      <div class="total"><span>Total</span><b id="total">0 €</b></div>
+      <button class="principal" id="sigue">Hacer el pedido</button>
+      <p class="nota">Web de muestra: no se cobra nada.</p>
+    </div>
+    <form data-paso="entrega" id="fEntrega" novalidate hidden>
+      <p class="nota izq">Los datos son inventados. No hace falta que pongas los tuyos: nada sale de esta pantalla.</p>
+      <label class="campo">Nombre y apellidos<input id="cNombre" required autocomplete="off" value="Lucía Ferrer"></label><p class="error" id="e-cNombre" hidden>Escribe un nombre.</p>
+      <label class="campo">Correo<input id="cCorreo" type="email" required autocomplete="off" value="lucia@ejemplo.com"></label><p class="error" id="e-cCorreo" hidden>Ese correo no parece completo.</p>
+      <label class="campo">Ciudad<input id="cCiudad" required autocomplete="off" value="Valencia"></label><p class="error" id="e-cCiudad" hidden>Dinos la ciudad.</p>
+      <fieldset class="opciones"><legend>Entrega</legend>
+        <label><input type="radio" name="entrega" value="calle" checked><span><b>En la puerta</b>A pie de calle, en su caja</span><em>Gratis</em></label>
+        <label><input type="radio" name="entrega" value="casa"><span><b>Dentro de casa</b>Lo suben dos personas</span><em>120 €</em></label>
+      </fieldset>
+      <button class="principal">Seguir</button>
+    </form>
+    <div data-paso="pago" hidden>
+      <div class="reparto"><p><span>Hoy, la mitad</span><b id="hoyPagas"></b></p><p><span>Cuando salga del taller</span><b id="luegoPagas"></b></p></div>
+      <fieldset class="opciones"><legend>Forma de pago</legend>
+        <label><input type="radio" name="pago" value="tarjeta" checked><span><b>Tarjeta</b></span></label>
+        <label><input type="radio" name="pago" value="transferencia"><span><b>Transferencia</b></span></label>
+        <label><input type="radio" name="pago" value="plazos"><span><b>En tres plazos</b></span></label>
+      </fieldset>
+      <button class="principal" id="paga"></button>
+      <p class="nota">Aquí se abriría la página segura del banco. En esta muestra no se piden datos de pago.</p>
+    </div>
+    <div data-paso="hecho" hidden>
+      <p class="numero">Pedido de prueba <b id="numero"></b></p>
+      <ol id="hitos"></ol>
+      <button class="principal" data-cierra>Seguir mirando</button>
+      <p class="nota">Es una simulación: no se ha cobrado ni enviado nada.</p>
+    </div>
+    <button class="atras" id="atras" hidden>Volver</button>
+  </div>
+</aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{"viaje.js": [
+  ["export const FIN=10.1; // pantallas de desplazamiento que dura\n", "export const FIN=10.1; // lo que dura la película\n// pantallas que recorre el dedo → momento de la película: al enroscarse da más vueltas, así que ahí hay más recorrido\nconst RITMO=[[0,0],[8,8],[8.12,8.1],[8.26,8.2],[8.41,8.3],[8.615,8.4],[8.82,8.5],[9.05,8.6],[9.28,8.7],[9.5,8.8],[9.7,8.9],[9.875,9],[10.015,9.1],[10.12,9.2],[10.22,9.3],[11.02,FIN]];\nexport const LARGO=11.02,linea=u=>{let i=0;while(i<RITMO.length-2&&u>RITMO[i+1][0])i++;const [a,b]=RITMO[i],[c,d]=RITMO[i+1];return lim(b+(d-b)*(u-a)/(c-a),0,FIN);};\n"]
+], "app.js": [
+  ["import {viaje, FIN} from './viaje.js';", "import {viaje, linea} from './viaje.js';"],
+  ["meta = lim((y - tP) / alto, 0, FIN);", "meta = linea((y - tP) / alto);"],
+  ["pasa(tB, 5200)", "pasa(tB, 6400)"],
+  ["window.listo = 1;", "window.listo = T || 1;"]
+], "estilo.css": [
+  ["#portada{height:calc(var(--alto)*11.1)}", "#portada{height:calc(var(--alto)*12.02)}"]
+]}

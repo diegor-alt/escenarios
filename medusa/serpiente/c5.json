@@ -1,0 +1,6 @@
+{"medida.js": [
+  ["import {marmol} from './pieza.js';", "import {marmol,estudio} from './pieza.js';"],
+  ["const {r,e:e0,tex,S:S0}=T,e=new THREE.Scene();e.environment=e0.environment;", "const {r,tex,S:S0}=T,e=new THREE.Scene();e.environment=estudio(r);"]
+], "estilo.css": [
+  ["#portada{height:calc(var(--alto)*12.02)}", "#portada{height:calc(var(--alto)*12.02);background:var(--f2)}"]
+]}

@@ -1,0 +1,2 @@
+cd /home/user/calma; P=/tmp/claude-0/s/805329790446/scratchpad/car/v/bin/python; i=1
+for x in fiordo:noruega duna:sahara bambu:japon playa:tropico aurora:islandia sabana:africa taiga:siberia carretera:arizona estepa:mongolia olivo:mediterraneo trigo:castilla; do q=${x%:*}; i=$((i+1)); [ -s pl/$q.exr ] || $P escenas.py $q 1080 64 > pl/$q.log 2>&1; [ -s videos/$(printf %02d $i)-${x#*:}.mp4 ] || bash video.sh $q $(printf %02d $i)-${x#*:} >> cola.log 2>&1; echo "$q $(date +%T)" >> cola.log; done; echo TODO >> cola.log

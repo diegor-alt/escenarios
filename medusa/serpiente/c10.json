@@ -1,0 +1,5 @@
+{
+ "estilo.css": [
+  ["#portada.plana{height:var(--alto)}", "#portada.plana{height:var(--alto)}#portada.plana~#medida .mesa{display:none}"]
+ ]
+}

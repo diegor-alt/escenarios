@@ -1,0 +1,4 @@
+{"caminos.js": [
+  ["      const aT=A-L,bj=", "      // la última vuelta va por encima de la anterior y, al terminar, se asienta y cierra el borde\n      const sube=PASO*(1-ss(a3+.24,a3+LN-.02,A));\n      const aT=A-L,bj="],
+  ["else if(a<a2)by=rim*(1-ss(0,.55,a-a1));const k=i*3;", "else if(a<a2)by=rim*(1-ss(0,.55,a-a1));else if(sube>0)by+=sube*(a<a3?Math.max(0,uDe(a-a2)-VU+.99):.99);const k=i*3;"]
+]}

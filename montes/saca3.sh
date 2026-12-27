@@ -1,0 +1,3 @@
+cd /home/user/montes; P=/tmp/claude-0/s/805329790446/scratchpad/car/v/bin/python; until grep -q FIN saca2.log; do sleep 1; done; date +%T
+for j in 1,0 1,1 2,0 2,1; do echo $j; done | xargs -P4 -I{} bash -c 'q=${0%,*}; a=${0#*,}; '$P' f/quieto.py $q f/w_${q}_$a.mp4 v $a,2' {}
+nom=(x lago-helado reflejo); for q in 1 2; do ls f/w_${q}_*.mp4 | sed "s#f/#file '#;s#\$#'#" > f/l$q.txt; ffmpeg -v error -y -f concat -safe 0 -i f/l$q.txt -c copy -movflags +faststart fijo-$q-${nom[$q]}.mp4; echo LISTO $q $(ffprobe -v error -show_entries stream=width,height,nb_frames,duration -show_entries format=size -of csv=p=0 fijo-$q-${nom[$q]}.mp4 | tr '\n' ' ') $(date +%T); done; echo FIN3

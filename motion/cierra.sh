@@ -1,0 +1,4 @@
+cd /home/user/motion; v=$1; n=$2
+L(){ ffmpeg -hide_banner -i $1 -af "loudnorm=I=-13:TP=-1.5:LRA=12:print_format=json" -f null - 2>&1 | sed -n '/{/,/}/p'; }
+for k in "mus con-musica" "fx solo-efectos"; do set -- $k; ffmpeg -v error -y -i tr/$v-ok.mp4 -i $v-$1.wav -map 0:v -map 1:a -c:v copy -af "loudnorm=I=$([ $1 = mus ] && echo -13 || echo -18):TP=-1.8:LRA=14,aresample=48000" -c:a aac -b:a 256k -movflags +faststart videos/$n-$2.mp4; ffmpeg -v error -i videos/$n-$2.mp4 -f null - && echo integro; ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of csv videos/$n-$2.mp4; ffmpeg -hide_banner -i videos/$n-$2.mp4 -vn -af ebur128=peak=true -f null - 2>&1 | grep -E "^ +(I|Peak):" | tail -2; done
+ffmpeg -v error -y -i videos/$n-con-musica.mp4 -vf "fps=2,scale=230:-2,tile=11x4" -frames:v 1 -q:v 2 $v-hoja.jpg

@@ -1,0 +1,14 @@
+{
+ "serpiente.js": [
+  ["const bin=async u=>{const r=await fetch(u);return r.arrayBuffer();};", "// la malla viene como texto: una cabecera y un anillo por línea, cada punto como diferencia con el anterior (sitio, normal y tangente)\nconst anillos=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);const b=await r.json(),{anillos:lu,puntos:lv,ojos:oj}=b[0],n=lu*lv*3,P=new Int16Array(n),N=new Int8Array(n),T=new Int8Array(n);\n  for(let i=0;i<lu;i++){const f=b[i+1],a=[0,0,0,0,0,0,0,0,0];for(let j=0;j<lv;j++){const k=(i*lv+j)*3;for(let c=0;c<9;c++)a[c]+=f[j*9+c];for(let c=0;c<3;c++){P[k+c]=a[c];N[k+c]=a[3+c];T[k+c]=a[6+c];}}}return{lu,lv,oj,P,N,T};};"],
+  ["  const [b,cn,cd,bn,bd]=await Promise.all([bin(base+'serp.bin'),", "  const [m,cn,cd,bn,bd]=await Promise.all([anillos(base+'serp.json'),"],
+  ["  const [lu,lv]=new Uint32Array(b,0,2),oj=new Float32Array(b.slice(8,8+56)),n=lu*lv;let o=64;const P=new Int16Array(b.slice(o,o+n*6));o+=n*6;const N=new Int8Array(b.slice(o,o+n*3));o+=n*3;const T=new Int8Array(b.slice(o,o+n*3));\n  return{lu,lv,oj,P,N,T,cn,cd,bn,bd};}", "  return{...m,cn,cd,bn,bd};}"]
+ ],
+ "viaje.js": [
+  ["F.uGlo.value.lerp(new THREE.Color(oj).multiplyScalar(cl?2.2:1.7),q)", "F.uGlo.value.lerp(new THREE.Color(oj).lerp(new THREE.Color(1,.93,.80),cl?.10:.50).multiplyScalar(cl?2.1:1.15),q)"]
+ ],
+ "estilo.css": [
+  [".pie h1{text-shadow:0 1px 22px #0009,0 0 2px #0004}", ".pie h1{text-shadow:0 1px 22px #0009,0 0 2px #0004}\n#f1::before{content:\"\";position:absolute;z-index:-1;inset:-3.2em calc(-1*var(--m)) -30vh;background:linear-gradient(#0000,#0007 34%,#0009 70%)}\n.barra::before{content:\"\";position:absolute;z-index:-1;inset:0 0 -46px;background:linear-gradient(#0009,#0005 48%,#0000);opacity:0;transition:opacity .5s}.barra.sombra::before{opacity:1}"],
+  [".casa::before{content:\"\";position:absolute;inset:-60% -30% 0 0;z-index:-1;background:radial-gradient(90% 100% at 0 100%,#0a0705c4,#0a070500 70%)}", ".casa::before{content:\"\";position:absolute;inset:-85% -30% 0 0;z-index:-1;background:radial-gradient(92% 100% at 0 100%,#0a0705e0,#0a0705a8 38%,#0a070500 78%)}"]
+ ]
+}

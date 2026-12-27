@@ -1,0 +1,5 @@
+@font-face{font-family:Ser;font-weight:400;src:url(f/ser400.woff2)}@font-face{font-family:Ser;font-weight:500;src:url(f/ser500.woff2)}@font-face{font-family:Ser;font-weight:600;src:url(f/ser600.woff2)}
+@font-face{font-family:Int;font-weight:400;src:url(f/int400.woff2)}@font-face{font-family:Int;font-weight:500;src:url(f/int500.woff2)}@font-face{font-family:Int;font-weight:600;src:url(f/int600.woff2)}@font-face{font-family:Mono;src:url(f/mono.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;font-family:Int;-webkit-font-smoothing:antialiased}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}#br{position:absolute;left:0;top:0;pointer-events:none}.ab{position:absolute}.cam{position:absolute;inset:0;transform-origin:0 0}
+.fl{display:flex;align-items:center}

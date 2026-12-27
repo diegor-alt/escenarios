@@ -1,0 +1,8 @@
+{"viaje.js": [
+  ["+uGlo*vec3(.62,.86,.80)*(f*f*f*f*.13+f*.022);}", "+uGlo*(f*f*f*f*.105+f*.018);}"],
+  ["color:'#eef8f6',opacity:.5,roughness:.03,envMapIntensity:2.2,side:THREE.DoubleSide", "color:'#0c1110',opacity:.5,roughness:.05,ior:1.45,envMapIntensity:2.6,side:THREE.DoubleSide"],
+  ["'#include <common>\\nvarying float vK;').replace('#include <opaque_fragment>','{float f=pow(1.-abs(dot(normal,normalize(vViewPosition))),1.6);diffuseColor.a=.20+f*.72;}\\n#include <opaque_fragment>');};viste(mC,'chorro');", "'#include <common>\\nvarying float vK;uniform float uT;').replace('#include <opaque_fragment>','{float f=pow(1.-abs(dot(normal,normalize(vViewPosition))),1.7),st=.5+.5*sin(vK*41.-uT*34.+normal.x*4.6)*sin(vK*15.-uT*20.-normal.x*2.7);vec3 lu=outgoingLight*(.55+1.1*st)+vec3(.50,.56,.55)*f*(.30+.45*st);float l=max(lu.r,max(lu.g,lu.b));diffuseColor.a=clamp(.06+f*.34+l*.62,0.,.94);outgoingLight=lu/max(diffuseColor.a,.12);}\\n#include <opaque_fragment>');};viste(mC,'chorro');"],
+  ["S.listo=true;return api;};", "S.listo=true;api.prueba={escena,P,X};return api;};"]
+], "estilo.css": [
+  [".mv{display:inline}", ".pie h1{text-shadow:0 1px 22px #0009,0 0 2px #0004}\n.mv{display:inline}"]
+]}

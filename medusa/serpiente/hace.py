@@ -1,0 +1,10 @@
+import sys,time;sys.path.insert(0,'/home/user/medusa/serpiente')
+from forma import *
+nu,nv=(int(x) for x in sys.argv[1].split('x'));t=time.time();rng=np.random.default_rng(11);C=Cabeza(nu,nv);S,I,K,n=semillas(C,rng);print('semillas',len(S),'placas',n,round(time.time()-t,1))
+Q=C.P.reshape(-1,3);T=np.gradient(C.P,axis=0);T/=np.maximum(np.linalg.norm(T,axis=-1,keepdims=True),1e-9);r=placas(Q,S,I,K,T.reshape(-1,3));H=r['h'].reshape(nu,nv);D=r['D'].reshape(nu,nv);id_=r['id'].reshape(nu,nv)
+esc=nv/2048;mi,g=micro((nu,nv),rng,(False,True),esc);ojo=np.zeros((nu,nv))
+for cen,no,rr in C.ojos: ojo=np.maximum(ojo,1-sm(rr*1.10,rr*1.22,np.linalg.norm(C.P-(cen+no*rr*.3),axis=-1)))
+H=H*(1-ojo);H=H*(1-.7*C.boca);H+=mi*.00021*sm(0,.012,D)*(1-ojo)+g*.0008*(1-ojo)
+H[-6:]=H[-7:-6].mean();P2=C.P+C.N*H[...,None];print('listo',round(time.time()-t,1))
+azar=np.random.default_rng(3).random(n+4)
+np.savez('/tmp/claude-0/s/805329790446/scratchpad/cab_%d.npz'%nu,P=P2.astype('f4'),B=C.P.astype('f4'),N=C.N.astype('f4'),H=H.astype('f4'),D=D.astype('f4'),id=id_.astype('i4'),azar=azar[id_].astype('f4'),ojo=ojo.astype('f4'),boca=C.boca.astype('f4'),z=C.z,v=C.v,s=C.s,ojos=np.array([np.concatenate([a,b,[c]]) for a,b,c in C.ojos]),S=S,I=I,K=K)

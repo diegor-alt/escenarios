@@ -1,0 +1,3 @@
+<!DOCTYPE html><meta charset=utf-8><style>html,body{margin:0;height:100%}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas><script type=module>
+import {taller} from './pieza.js';import {PIEDRAS} from './heroe.js';const Q=new URLSearchParams(location.search),k=Q.get('k')||'macael',cv=document.getElementById('c');const f=PIEDRAS[k].f;cv.style.background=`radial-gradient(circle at 40% 34%,${f[0]},${f[1]})`;
+const t=await taller(cv,{piedras:PIEDRAS,k,px:+(Q.get('px')||1)});window.va=(kk,pet,agua,cam,giro,sub)=>{Object.assign(t.S,{k:kk,pet,agua,cam,giro:giro||0,sub:sub||0,t:1.3});t.pinta();t.pinta();};window.listo=1;</script>

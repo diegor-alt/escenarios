@@ -1,0 +1,16 @@
+.env*
+*.pem
+*.key
+node_modules/
+__pycache__/
+*.pyc
+*.nbi
+*.nbc
+*.log
+*.mp4
+*.wav
+*.npy
+*.npz
+*.exr
+*.zip
+.obsidian/workspace*

@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0;background:#1a2a21}canvas{width:390px;height:440px;display:block}</style><canvas id=c></canvas><script type=module>
+import {PIEDRAS} from './heroe.js';import {taller} from './pieza.js';import {medida,peso} from './medida.js';
+const T=await taller(c,{piedras:PIEDRAS,k:'macael',px:2});const m=await medida(T,{k:'macael',piedras:PIEDRAS});m.mide();
+window.pon=async(o,k)=>{Object.assign(m.Q,o);if(k)await m.piedra(k);if(o.giro!=null){m.S.vg=o.giro;m.S.va=o.alt;}m.paso(1,true);m.pinta();return[peso({forma:m.Q.forma,a:m.Q.a,b:m.Q.forma==='redondo'?m.Q.a:m.Q.b,h:m.Q.h}),JSON.stringify(m.cotas())];};window.listo=1;
+</script>

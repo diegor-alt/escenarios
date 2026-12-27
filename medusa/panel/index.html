@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Medusa: el panel de la tienda</title>
+<meta name="claude:search" content="Panel de control de muestra de una tienda de lavabos de mármol: ventas, pedidos, taller, mensajes y piedras.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10151c">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div class="fondo" aria-hidden="true"><i></i></div>
+
+<header class="alto">
+  <p class="marca">Medusa</p>
+  <p class="muestra">Datos de ejemplo</p>
+  <button class="redondo" id="campana" aria-label="Avisos" aria-expanded="false" aria-controls="avisos"></button>
+  <span class="cara yo" aria-hidden="true">JM</span>
+</header>
+
+<nav class="muelle vidrio" aria-label="Secciones" id="muelle"></nav>
+
+<main id="vista" tabindex="-1"></main>
+
+<div class="avisos vidrio" id="avisos" role="region" aria-label="Avisos" hidden></div>
+
+<aside class="cajon" id="cajon" aria-hidden="true" inert>
+  <div class="velo" data-cierra></div>
+  <div class="hoja vidrio" role="dialog" aria-modal="true" aria-labelledby="tituloPedido"><div class="dentro" id="pedido"></div></div>
+</aside>
+
+<div class="globo" id="globo" role="status" hidden></div>
+<div class="dicho" id="dicho" role="status" aria-live="polite"></div>
+<script type="module" src="panel.js"></script>
+</body>
+</html>

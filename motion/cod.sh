@@ -1,0 +1,1 @@
+cd /home/user/motion; ffmpeg -v error -y -f concat -safe 0 -i tr/$1.txt -c:v libx264 -preset fast -crf 20 -maxrate 28M -bufsize 42M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 tr/$1-ok.mp4 && bash cierra.sh $1 $2 > $1.log 2>&1

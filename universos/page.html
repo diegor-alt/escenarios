@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Llévame lejos</title>
+<meta name="claude:search" content="Viaje espacial interactivo en 3D a pantalla completa. Un astronauta recorre universos dedicados a modelos de IA (Anthropic, OpenAI, NVIDIA, Google y Meta). El ratón o el dedo mueve la cámara y avanza por cada mundo; clic, rueda o flechas saltan al siguiente. También se puede ver como película.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Jost;font-weight:300;src:url(jost-300.woff2)}@font-face{font-family:Jost;font-weight:400;src:url(jost-400.woff2)}
+:root{color-scheme:dark}*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#fffaf4;font:400 16px/1.4 Jost,Futura,"Century Gothic",sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;touch-action:none;cursor:crosshair}
+nav{position:fixed;right:max(16px,2.5vw);bottom:max(16px,2.5vh);display:flex;gap:4px;align-items:center;transition:opacity .6s}
+button{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:0 14px;cursor:pointer;border-radius:22px;opacity:.75}
+button:hover{opacity:1;background:#ffffff1f}button:focus-visible{outline:2px solid #ff8a5c;opacity:1}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#000;transition:opacity 1.2s;font-size:20px;font-weight:300;text-align:center;padding:24px}
+#load i{display:block;width:220px;height:2px;background:#ffffff26}#load b{display:block;height:100%;width:0;background:#fffaf4;box-shadow:0 0 18px #ff8a5c}
+#hint{position:fixed;left:0;right:0;top:max(20px,4vh);text-align:center;padding:0 20px;opacity:0;transition:opacity .8s;pointer-events:none;text-shadow:0 0 12px #000}
+.idle nav{opacity:0}.idle canvas{cursor:none}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Viaje espacial interactivo por universos de modelos de IA"></canvas>
+<p id="hint">Mueve para viajar. Haz clic para saltar al siguiente mundo.</p>
+<nav><button id="prev">Anterior</button><button id="next">Siguiente</button><button id="mode">Ver película</button><button id="full">Pantalla completa</button></nav>
+<div id="load"><span id="msg">Formando nebulosas</span><i><b id="bar"></b></i></div>
+<script src="glsl.js"></script><script src="shots.js"></script><script src="engine.js"></script><script src="film.js"></script>
+<script>{
+const $=i=>document.getElementById(i),cv=$('c');let E;
+const order=CUTS.map(c=>c.s),info={haiku:['Anthropic','Haiku','cinco · siete · cinco'],sonnet:['Anthropic','Sonnet','catorce anillos, uno por verso'],nvidia:['NVIDIA','Nemotron','dentro del silicio'],gemini:['Google','Gemini','dos mundos, un gesto'],muse:['Meta','Muse','un planeta que dibuja la música'],visor:['','¿A dónde vamos ahora?','']};
+const label=(s,t)=>s==='opus'?(t<4.7?['Anthropic','Opus','la obra mayor']:['Anthropic','Fable','el mundo que se escribe solo']):s==='luna'?(t<3.2?['OpenAI','Luna','']:['OpenAI','Terra','']):s==='astra'?(t<3?['OpenAI','Sol','']:['OpenAI','Astra','hacia las estrellas']):info[s];
+let q=matchMedia('(pointer:coarse)').matches?.42:.6,film=false,filmT=0,cur=0,from=-1,x=1,dir=1,loc=order.map(()=>.8),mx=0,my=0,sx=0,sy=0,last=0,slow=0,n=0,lab='',la=0,idle=0,wheelAt=0;
+function fit(){const W=innerWidth,H=innerHeight,a=Math.min(2.39,Math.max(.56,W/H)),w=Math.min(W,H*a)*Math.min(devicePixelRatio||1,2);const pw=Math.max(320,Math.min(1920,Math.round(w*q)));E.size(pw&~1,Math.round(pw/a)&~1);}
+function go(d){if(film||x<1)return;from=cur;cur=(cur+d+order.length)%order.length;dir=d;x=0;loc[cur]=mx<0?.8:1.4;}
+function tick(now){requestAnimationFrame(tick);const dt=Math.min(.1,(now-last)/1000||.016);last=now;n++;
+ // resolución adaptativa según el equipo
+ if(!document.hidden&&n>20){if(dt>.034)slow++;else if(dt<.018)slow-=.5;if(slow>14&&q>.22){q*=.85;slow=0;fit();}else if(slow<-90&&q<1){q=Math.min(1,q*1.1);slow=0;fit();}slow=Math.max(-91,slow);}
+ idle+=dt;document.body.classList.toggle('idle',idle>3.5);
+ sx+=(mx-sx)*(1-Math.exp(-dt*2.6));sy+=(my-sy)*(1-Math.exp(-dt*2.6));const T=now/1000;
+ if(film){filmT+=dt;if(filmT>END){setFilm(false);return;}filmFrame(E,filmT,{seed:n%997,m:[sx*.35,sy*.35]});return;}
+ const s=order[cur],D=DUR[s];
+ // el ratón recorre el plano: derecha avanza, izquierda retrocede
+ const target=.6+(sx*.5+.5)*(D-1.0);loc[cur]+=(target-loc[cur])*(1-Math.exp(-dt*1.1));const br=.12*Math.sin(T*.5);
+ const f={q:{seed:n%997,m:[sx*.8,sy*.8],beat:beatAt(T)},fade:1};x=Math.min(1,x+dt/(MODE[cur]===6?.9:1.9));
+ if(x<1&&from>=0){f.a=order[from];f.ta=loc[from];f.b=s;f.tb=loc[cur]+br;f.mode=MODE[dir>0?cur:from];f.x=x;}else{f.a=s;f.ta=loc[cur]+br;}
+ const L=label(s,loc[cur]),k=L[1];if(k!==lab){la-=dt*3;if(la<=0){la=0;lab=k;}}else if(x>.7)la=Math.min(1,la+dt*1.5);
+ const LL=[...Object.values(info),['Anthropic','Opus','la obra mayor'],['Anthropic','Fable','el mundo que se escribe solo'],['OpenAI','Luna',''],['OpenAI','Terra',''],['OpenAI','Sol',''],['OpenAI','Astra','hacia las estrellas']].find(l=>l[1]===lab);
+ const al=Math.round(la*20)/20;E.tsh=al;E.text(lab+al+E.w,(c,w,h)=>{if(LL&&al){const u=Math.min(h,w*.75);c.save();c.translate(0,h-u);title(c,w,u,...LL,al,1);c.restore();}});E.frame(f);}
+const MODE=[5,6,6,1,6,2,3,4,5];
+function setFilm(v){film=v;filmT=0;x=1;$('mode').textContent=v?'Pilotar yo':'Ver película';$('prev').hidden=$('next').hidden=v;E.txtKey=null;$('hint').style.opacity=0;}
+function move(e){const r=cv.getBoundingClientRect();mx=((e.clientX-r.left)/r.width)*2-1;my=1-((e.clientY-r.top)/r.height)*2;idle=0;}
+let down=null;addEventListener('pointermove',move);cv.addEventListener('pointerdown',e=>{move(e);down=[e.clientX,e.clientY,performance.now()];});
+cv.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<12&&performance.now()-down[2]<400){go(1);$('hint').style.opacity=0;}down=null;});
+addEventListener('wheel',e=>{const t=performance.now();if(Math.abs(e.deltaY)>8&&t-wheelAt>900){wheelAt=t;go(e.deltaY>0?1:-1);}},{passive:true});
+addEventListener('keydown',e=>{idle=0;if(e.key==='ArrowRight'||e.key==='ArrowDown')go(1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(-1);});
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('mode').onclick=()=>setFilm(!film);$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch(()=>{});};
+if(!document.documentElement.requestFullscreen)$('full').hidden=true;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{try{E=new Engine(cv,{sky:512});}catch(e){$('msg').textContent='Este navegador no puede mostrar gráficos WebGL2 en alta precisión. Prueba con Chrome, Edge o Safari actualizados en un ordenador.';return;}
+ cv.addEventListener('webglcontextlost',()=>{$('load').style.display='grid';$('load').style.opacity=1;$('msg').textContent='La tarjeta gráfica se ha reiniciado. Recarga la página para seguir.';});
+ try{await Promise.all([document.fonts.load('300 20px Jost'),document.fonts.load('400 20px Jost')]);}catch{}
+ const tot=5*24+order.length;let d=0;const step=()=>{$('bar').style.width=(100*++d/tot)+'%';};
+ for(const s of order)E.shot(s);
+ for(let u=0;u<5;u++)for(const _ of E.bake(u)){step();E.g.flush();await new Promise(r=>requestAnimationFrame(r));}
+ $('msg').textContent='Encendiendo mundos';const px=E.g.getExtension('KHR_parallel_shader_compile');
+ for(const s of order){const p=E.shot(s);while(px&&!E.g.getProgramParameter(p.p,px.COMPLETION_STATUS_KHR))await wait(30);await wait(0);try{E.done(p);}catch(e){console.error(s,e);$('msg').textContent='No se ha podido preparar la escena en esta tarjeta gráfica.';return;}step();}
+ fit();addEventListener('resize',fit);window.UNI={go,setFilm,set:(a,b)=>{mx=a;my=b;},state:()=>({cur,q,lab,x})};
+ $('load').style.opacity=0;setTimeout(()=>$('load').style.display='none',1200);$('hint').style.opacity=.9;setTimeout(()=>$('hint').style.opacity=0,8000);requestAnimationFrame(tick);})();
+}</script></body></html>
