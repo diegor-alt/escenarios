@@ -1,7 +1,7 @@
 // 1 · Una frase: de una línea escrita a una web viva
 {const AM='#ff8a2a';const web=(id,c0,c1,c2,ac)=>tex(id,900,1240,x=>{let g=x.createLinearGradient(0,0,700,1240);g.addColorStop(0,c0);g.addColorStop(.55,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fillRect(0,0,900,1240);
 dChispa(x,86,92,34,'#fff');tx(x,'Obras',430,104,INT(32,500),'#ffffffd8',-.5);tx(x,'Estudio',560,104,INT(32,500),'#ffffffd8',-.5);tx(x,'Precio',716,104,INT(32,500),'#ffffffd8',-.5);
-tx(x,'Diseño',56,500,INT(168,600),'#fff',-9);tx(x,'que se mueve',56,650,INT(134,600),'#fff',-7);tx(x,'Webs, vídeo y marca para',62,744,INT(40,400),'#ffffffc8',-.8);tx(x,'negocios que quieren verse.',62,798,INT(40,400),'#ffffffc8',-.8);
+tx(x,'Diseño',56,500,INT(168,600),'#fff',-9);tx(x,'que se mueve',56,645,INT(122,600),'#fff',-6);tx(x,'Webs, vídeo y marca para',62,744,INT(40,400),'#ffffffc8',-.8);tx(x,'negocios que quieren verse.',62,798,INT(40,400),'#ffffffc8',-.8);
 rr(x,60,880,330,104,30,'#fff');tx(x,'Ver precios',116,945,INT(40,600),'#1a120c',-1);rr(x,418,880,250,104,30);x.strokeStyle='#ffffff90';x.lineWidth=2.5;x.stroke();tx(x,'Obras',482,945,INT(40,500),'#fff',-1);
 for(let i=0;i<3;i++){rr(x,60+i*268,1050,244,150,26,'#ffffff1c');x.strokeStyle='#ffffff38';x.lineWidth=2;x.stroke()}},1.2);
 const COD=cod(`
@@ -23,7 +23,7 @@ function brilla(luz) {
 const menu = ['Obras','Estudio','Precio']
 await web.publica()
 `);
-let esp;
+const COD2=[...COD,...COD,...COD,...COD];let esp;
 pelicula({bpm:128,c:'#ffb04a',post:{bloom:.24,ana:.35,anc:[1,.62,.25]},
 antes:async()=>{esp=nube(5200,i=>{const r=260+1500*Math.sqrt(rnd(i+.2)),a=rnd(i+.6)*2*PI;return[Math.cos(a)*r,Math.sin(a)*r,(rnd(i+3)-.5)*1500]},FO.chispa(330),2)},
 rev:(b)=>({fl:destello(b,[4,16],.55,5)}),
@@ -37,8 +37,8 @@ const L=[['Crear','brush'],['Escribir','pen'],['Programar','code'],['Vivir','cup
 if(cu){const q=io(R(1.2,2.2,b));cursor({x:mix(560,150,q),y:mix(980,30,q)-120*Math.sin(PI*q),z:200,s:1.25,p:Math.sin(PI*R(2.5,2.9,b)),rz:-.25*(1-q)})}onda({x:150,y:30,z:190,q:R(2.7,3.6,b),r:520,c:'#ffd9a0'})}},
 {d:4.5,tr:{t:'zoom',d:.9},v:(b,u)=>{fondo('foco',b*.6+2,{pal:'ambar',A:[0,0,1,0],Q:[0,0,1]});const n=R(.5,2.9,b)*33,k=io(R(2.6,3.4,b)),s1=ei(R(3.75,4.5,b));camara({x:mix(-250+300*R(.3,2.8,b),0,k),y:mix(-60,0,k)+900*s1,zoom:mix(1.75,1.02,k),rz:mix(-.05,0,k),ry:mix(.25,-.12,k),rx:mix(-.12,.06,k)+.2*s1});polvo(b*.7,{a:.7});
 cajaClaude({w:960,h:390,px:66,lin:['Hazme una web para','mi estudio de diseño'],n:n*38/33+(b>2.9?9:0),t:b,pul:R(3.45,4.4,b),y:-40,luz:-2.2+b*.9,acento:'#ff7a1f',halo:.7+1.5*Math.exp(-Math.max(0,b-3.5)*3)*(b>3.5?1:0),brillo:mix(-1,1,R(3.45,4.3,b))})}},
-{d:3.5,tr:{t:'latigo',d:.55,dir:[0,-1]},v:(b,u)=>{fondo('foco',b*.6+5,{pal:'ambar',A:[0,0,1.05,0],Q:[-.2,.3,2]});const e=R(0,3.5,b);camara({ry:-.55+.35*e,rx:.18,rz:.06,x:40,y:120,zoom:1.05+.5*ei(R(2.8,3.5,b))});polvo(b);
-for(let k=0;k<3;k++)codigo(COD,{x:-520+k*420,y:-760+k*260,z:-900+k*560,px:46,u:b*7.5-k*2.5,scroll:Math.max(0,b*4.2-5),blur:[11,4,0][k],a:[.35,.6,1][k],br:1.25,zi:6})}},
+{d:3.5,tr:{t:'latigo',d:.55,dir:[0,-1]},v:(b,u)=>{fondo('foco',b*.6+5,{pal:'ambar',A:[0,0,1.05,0],Q:[-.2,.3,2]});const e=R(0,3.5,b);camara({ry:-.50+.40*e,rx:.20,rz:.07-.04*e,zoom:1.05+.5*ei(R(2.8,3.5,b))});polvo(b);
+for(let k=0;k<3;k++)codigo(COD2,{x:-[1500,900,500][k]+[0,140,0][k],y:-[1900,1300,830][k],z:[-1500,-650,60][k],px:[58,54,56][k],u:7+b*[17,13,11][k],scroll:Math.max(0,b*[9,7,5.2][k]-[3,2,1][k]),blur:[13,5,0][k],a:[.45,.65,1][k],br:[1.2,1.3,1.6][k],zi:5})}},
 {d:4.5,tr:{t:'cristal',d:1.1,s:2,c:'#ffb04a'},v:(b,u)=>{fondo('foco',b*.5+7,{pal:'ambar',A:[0,0,1.1,0],Q:[.1,-.1,3]});const e=mu(R(0,1.6,b),4),z=ei(R(3.8,4.5,b));camara({zoom:1.0+.05*b+1.1*z,y:260*z});polvo(b);
 tarjeta({tex:web('wA','#ff8a1e','#8a3a06','#e0a012'),w:900,h:1240,x:0,y:0,z:-700*(1-e),ry:mix(1.5,-.28,e)+.16*Math.sin(b*.9),rx:mix(.5,.07,e)+.05*Math.cos(b*.8),c:'#ffc46a',halo:.9,brillo:mix(-1,1.2,R(1.2,2.6,b)),bw:2.4,r:60,luz:-2+b})}},
 {d:3.5,tr:{t:'latigo',d:.6,dir:[0,1]},v:(b,u)=>{const bl=0;fondo('foco',b*.5+9,{pal:'ambar',A:[0,0,1,0],Q:[0,.2,3]});const e=ex(R(0,.9,b));camara({y:200*(1-e),zoom:1.1+.05*b+2.2*ei(R(2.7,3.5,b)),ry:.18-.06*b,rx:-.05});polvo(b);

@@ -142,7 +142,7 @@ for k,t,x in J['C']:
     elif k=='cierre': E(camp(hz(P[0][1][0]+12),2.4),t+.9,.18,-.2); E(camp(hz(P[0][1][2]+12),2.4),t+1.05,.13,.25)
     elif k=='clic': E(clic(),t,.75)
 for g in J['gol']: E(golpe(),g,.40)
-for k,t,g in J['son'].get('cue',[]):
+for t,k,g in J['son'].get('cue',[]):
     E({'latido':lambda:tom(46,.5),'clic':clic,'pop':lambda:pop(520),'camp':lambda:camp(hz(P[0][1][0]+24),1.6),'moneda':lambda:np.r_[sq(988,.07)*.4,sq(1319,.3)*np.exp(-tt(.3)*9)*.4],'metal':lambda:sum(np.sin(2*np.pi*f*tt(1.4))*np.exp(-tt(1.4)*q)*a for f,q,a in((412,5,.5),(1130,7,.35),(1870,9,.25),(3010,14,.2)))+tom(44,1.4)[:int(1.4*F)]*1.1,'zumbido':lambda:portal()[:,0]*.7,'subida':lambda:subida(2*Bt),'viento':lambda:viento(2.2)[:,0]*env(2.2,.6,.9),'boom':golpe}[k](),t,g)
 # ── mezcla ──
 du=np.ones(len(mus))
