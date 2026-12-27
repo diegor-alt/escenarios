@@ -84,3 +84,13 @@ window.senales=()=>{CUE=new Map();const n=Math.round(PEL.tot*6);a(esA);for(let i
 const mix3=(a,b,u)=>a.map((v,i)=>mix(v,b[i],u));
 // dibuja f en un lienzo aparte (misma cámara de frente) y devuelve su textura, para meter una escena dentro de una pantalla
 let esP=null;function pantalla(f){esP=esP||fbo(W,H);const d=dst,p=VP,m=VM;a(esP);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);camara({});f();a(d);VP=p;VM=m;return esP}
+
+// ── serie de negocios ──
+// plano a pantalla completa de una secuencia de fotogramas (f decimal, con fundido entre vecinos)
+function plano(id,f,o={}){const L=SEQ[id],n=L.length;f=Math.max(0,Math.min(n-1.001,f));const i=Math.floor(f),k=f-i,w=o.w||1080,h=o.h||w*16/9;imagen({...o,tex:L[i],w,h});if(k>.03)imagen({...o,tex:L[i+1],w,h,a:(o.a??1)*k})}
+// móvil con lo que dibuje f dentro (752×1372, centrado)
+function movil(o,f){grupo({x:o.x||0,y:o.y||0,z:o.z||0,rx:o.rx,ry:o.ry,rz:o.rz,s:o.s??1},()=>{panel({w:800,h:1420,r:130,c0:[.045,.045,.05,1],borde:o.borde||[.9,.88,.86,1],bw:4,sombra:.8,z:-10,halo:o.halo??.25});panel({w:752,h:1372,r:108,c0:o.c0||[.02,.02,.025,1],c1:o.c1||o.c0||[.02,.02,.025,1],tex:o.tex,tin:o.tin,z:-6});f&&f();panel({w:210,h:56,r:28,y:-620,z:14,c0:[0,0,0,1]})})}
+// botón que se pulsa: p 0..1
+function boton(s,o){const p=o.p||0,e=1-.07*Math.sin(PI*cl(p*1.6)),c=o.c||[1,1,1];panel({w:o.w*e,h:(o.h||130)*e,r:(o.r??44),x:o.x||0,y:o.y,z:o.z||6,c0:[...c.map(v=>v*(1+.8*Math.exp(-p*6)*(p>0?1:0))),1],borde:[...c,.6],halo:p>0?1.6*Math.exp(-p*3):.25,a:o.a??1});texto({s,f:INT(o.px||54,600),ls:-1.5,x:o.x||0,y:o.y-3,z:(o.z||6)+3,c:o.ct||[.05,.03,.02],a:o.a??1})}
+// final de la serie: frase del vídeo y pregunta al dueño
+function firma(b,o){const c=o.c||[1.2,.8,.5],F=o.F||(p=>SER(p,500));o.l.forEach((s,i)=>gran(s,{F,an:o.an||880,max:o.max||150,dy:0,y:(o.y??330)+i*(o.dy||150),c:i==o.l.length-1?c:[1.25,1.22,1.18],ls:o.ls??-4},LET.sube(b,.5+i*.5,.03,.7)));texto({s:'¿Y tu negocio?',f:INT(58,500),ls:-1.5,y:(o.y??330)+o.l.length*(o.dy||150)+40,c:[.80,.78,.76]},LET.foco(b,2.3,.03,.7))}

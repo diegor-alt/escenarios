@@ -11,7 +11,8 @@ E=lambda x,b,g=1,p=0:mete(fx,x,b*Bt,g,p)
 ES={'01':(45,'Am F C G','house','pluck',1.0),'02':(41,'Fm Db Ab Eb','electro','sierra',1.1),'03':(38,'Dm Bb F C','cine','arpa',.9),'04':(36,'Cm Cm Ab Bb','phonk','cencerro',1.),
 '05':(40,'Em C G D','ambient','campana',.9),'06':(43,'Gm Eb Bb F','dnb','arpa',1.1),'07':(48,'C G Am F','pop','marimba',1.2),'08':(45,'Am G F E','house','arpa',1.1),
 '09':(42,'F#m D A E','funk','pluck',1.1),'10':(44,'G#m E B F#','electro','arpa',1.1),'11':(41,'Fm Ab Eb Bb','lofi','campana',.8),'12':(37,'C#m A E B','cine','coro',.9),
-'13':(45,'Am C G F','house','sierra',1.2),'14':(36,'Cm Ab Fm G','cine','coro',.8),'15':(40,'Em G D A','arcade','cuadrada',1.2)}[V]
+'13':(45,'Am C G F','house','sierra',1.2),'14':(36,'Cm Ab Fm G','cine','coro',.8),'15':(40,'Em G D A','arcade','cuadrada',1.2),
+ '16':(41,'Fm Db Ab Eb','house','pluck',1.1),'17':(37,'C#m A E B','cine','campana',.9),'18':(45,'Am F C G','cine','arpa',1.),'19':(42,'F#m D A E','house','campana',1.),'20':(38,'Dm Bb F C','cine','arpa',1.),'21':(36,'Cm Cm Ab Bb','phonk','sierra',1.)}[V]
 root,ac,bat,lead,bri=ES; NT={'C':0,'C#':1,'Db':1,'D':2,'D#':3,'Eb':3,'E':4,'F':5,'F#':6,'G':7,'G#':8,'Ab':8,'A':9,'A#':10,'Bb':10,'B':11}
 def acorde(s):
     m=s.endswith('m'); r=NT[s.rstrip('m')]; b=36+r if r>=0 else 0; b=b-12 if b>43 else b; t=[0,3 if m else 4,7,10 if m else 14]; c=[60+((r+k)%12) for k in t]; return b,sorted(c)
