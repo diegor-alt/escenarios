@@ -1,5 +1,6 @@
 ---
-estado: en curso
+estado: terminado
+actualizado: 2026-12-28
 tags: [video]
 ---
 # Espacio y motion
@@ -37,11 +38,13 @@ Mezclan el estilo de «ritmo» con el de un TikTok de referencia: luz líquida, 
 | 27 | Deja de pagarle a una agencia de viajes: Claude organiza, tú reservas. Final con EXORION |
 | 28 | Gymshark épico (no es un anuncio oficial) |
 
+Los 22 están terminados y entregados (28 de diciembre de 2026). El 28 sustituye al 04.
+
 ### Cómo se hace uno
 
 1. La película se escribe en `pel/NN.js`: escenas, tiempos y transiciones.
 2. `node rinde.js NN hoja "1,4,8" 3 300` saca una hoja de muestra.
-3. `bash monte.sh "NN"` crea el sonido a partir de los golpes y letras de la imagen, renderiza y une.
+3. `bash monte3.sh "NN"` crea el sonido a partir de los golpes y letras de la imagen, renderiza y une. Para rehacer solo un trozo: `bash monte3.sh "15:0,1"`.
 
 Las escenas 3D de los vídeos 27 y 28 (gimnasio, barra, roca, logo y Japón) salen de `epico.py`. El trazado del logo de Gymshark y el mapa del mundo no están en el repositorio.
 

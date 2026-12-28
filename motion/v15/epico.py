@@ -139,10 +139,10 @@ if ES=='barra':   # la barra cae: toca el suelo en el fotograma 14
         else: q=(i-T)/11; z+=.15*abs(math.sin(q*math.pi))*math.exp(-q*1.5)
         B.location=(0,0,z); B.rotation_euler=(i*.05 if i<T else T*.05+(i-T)*.012,0,.02*math.sin(i*.9)*math.exp(-max(0,i-T)*.12) if i>=T else 0); u=i/(N-1); k=.03*math.exp(-max(0,i-T)*.35)*math.sin(i*2.6) if i>=T else 0; mira(C,(2.02-.35*u,-2.05+.25*u,.30+k),(.74,0,.30+k*.6))
 if ES=='logo':
-    S.view_settings.exposure=.25; AC=mat((.42,.43,.46),.27,1,0,.015,40,.07); G=marca(.112,.20,AC,.022); G.rotation_euler=(math.pi/2,0,0); G.location=(0,0,1.75); BG.inputs[0].default_value=(.02,.022,.03,1)
+    S.view_settings.exposure=.45; AC=mat((.56,.57,.60),.24,1); G=marca(.112,.20,AC,.022); G.rotation_euler=(math.pi/2,0,0); G.location=(0,0,1.75); BG.inputs[0].default_value=(.02,.022,.03,1)
     L1=luz((-4,-3.5,4),(0,0,1.7),.5,5,700); luz((3.8,2.6,3.2),(0,0,1.7),.8,5,900,(.45,.60,1)); luz((-3.8,2.6,1.4),(0,0,1.7),.8,4,700,(1,.55,.30)); luz((0,-2,6),(0,0,1.7),5,.6,420); luz((0,-6,-.6),(0,0,1.7),4,.6,70); C=camara((0,-9,1.75),(0,0,1.75),43)
     def PASO(i):
-        u=i/(N-1); L1.location=(-5+10*u,-3.6,3.2); L1.rotation_euler=(Vector((0,0,1.75))-L1.location).to_track_quat('-Z','Y').to_euler(); G.rotation_euler=(math.pi/2,0,-.55+.62*sm(u*1.15)); mira(C,(0,-9.4+.9*u,1.75),(0,0,1.75))
+        u=i/(N-1); L1.location=(-5+10*u,-3.6,3.2); L1.rotation_euler=(Vector((0,0,1.75))-L1.location).to_track_quat('-Z','Y').to_euler(); G.rotation_euler=(math.pi/2,0,-.55+.62*sm(u*1.15)); mira(C,(0,-10.4+.7*u,1.75),(0,0,1.75))
 if ES=='japon':
     S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.35; T=W.node_tree; L=T.links; n=T.nodes; g=n.new('ShaderNodeTexCoord'); s=n.new('ShaderNodeSeparateXYZ'); L.new(g.outputs['Generated'],s.inputs[0]); r=n.new('ShaderNodeValToRGB'); e=r.color_ramp; e.elements[0].position=.0; e.elements[0].color=(.95,.42,.22,1); e.elements[1].position=1; e.elements[1].color=(.035,.05,.19,1)
     for p,c in((.07,(1.0,.46,.30,1)),(.17,(.78,.30,.38,1)),(.36,(.24,.14,.36,1))): q=e.elements.new(p); q.color=c
@@ -172,7 +172,7 @@ for i in sorted({*range(i0,i1,PA),i1-1}):
     PASO(i); S.render.filepath=tmp; bpy.ops.render.render(write_still=True); cv2.imwrite(f'{D}/{i:03d}.webp',cv2.imread(tmp,-1),[cv2.IMWRITE_WEBP_QUALITY,93])
 print(ES,'ok',i0,i1,round((time.time()-t)/max(1,len(range(i0,i1,PA))),1),'s/f')
 
-if PA>1:
+if PA>1 and not os.environ.get("SINRELLENO"):
     lee=lambda i:cv2.imread(f'{D}/{i:03d}.webp',-1)
     def prem(m): m=m.astype(np.float32); return np.dstack([m[...,:3]*m[...,3:]/255,m[...,3]])
     he=sorted({*range(i0,i1,PA),i1-1}); dis=cv2.DISOpticalFlow_create(2)
