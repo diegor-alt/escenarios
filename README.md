@@ -11,103 +11,128 @@ Qué escribirle a la IA, en qué orden, qué se tiene que ver y qué decirle cua
 Cópialo con el botón de la esquina, pégalo en Claude y ve paso a paso.
 
 ```text
-Quiero que hagamos una escena 3D por
-pasos, en este orden. Después de cada
-paso, abre la escena, enséñame una
-captura y no sigas hasta que se vea
-bien. Usa siempre la misma cámara para
-poder comparar. Si tengo un modelo de
-coche, te lo paso en GLB. Si no, dime
-dónde bajar uno con licencia libre.
+Quiero que hagamos una escena
+3D por pasos, en este orden.
+Después de cada paso, abre la
+escena, enséñame una captura
+y no sigas hasta que se vea
+bien. Usa siempre la misma
+cámara para poder comparar.
+Si tengo un modelo de coche,
+te lo paso en GLB. Si no,
+dime dónde bajar uno con
+licencia libre.
 
-0. BASE. Hazme una carrera en 3D con
-three.js, en vertical (1080×1920),
-para el navegador. La cámara va detrás
-del coche. De momento, todo con cajas
-de colores.
+0. BASE. Hazme una carrera en
+3D con three.js, en vertical
+(1080×1920), para el
+navegador. La cámara va
+detrás del coche. De momento,
+todo con cajas de colores.
 
-1. BLENDER. Cambia las cajas por un
-coche modelado de verdad en Blender:
-carrocería curva, luces, escapes,
-difusor y ruedas separadas para que
-giren. Expórtalo en GLB y cárgalo en
-la escena. Se tiene que ver esto:
-curvas limpias y cuatro ruedas que
+1. BLENDER. Cambia las cajas
+por un coche modelado de
+verdad en Blender: carrocería
+curva, luces, escapes,
+difusor y ruedas separadas
+para que giren. Expórtalo en
+GLB y cárgalo en la escena.
+Se tiene que ver esto: curvas
+limpias y cuatro ruedas que
 giran sobre su propio centro.
 
-2. PBR. Usa materiales PBR. La
-pintura, metálica y con capa de
-barniz. El carbono, con su trama. La
-goma, negra y mate. Que cada material
-refleje la luz a su manera. Se tiene
-que ver esto: la pintura refleja
-nítido y la goma no refleja casi nada.
+2. PBR. Usa materiales PBR.
+La pintura, metálica y con
+capa de barniz. El carbono,
+con su trama. La goma, negra
+y mate. Que cada material
+refleje la luz a su manera.
+Se tiene que ver esto: la
+pintura refleja nítido y la
+goma no refleja casi nada.
 
-3. NORMAL MAP. Ponle al asfalto una
-textura con normal map, para que se
-vea el grano sin añadir polígonos.
-Añade marcas de neumático y juntas. Se
-tiene que ver esto: el suelo tiene
-grano cuando la luz le da de lado.
+3. NORMAL MAP. Ponle al
+asfalto una textura con
+normal map, para que se vea
+el grano sin añadir
+polígonos. Añade marcas de
+neumático y juntas. Se tiene
+que ver esto: el suelo tiene
+grano cuando la luz le da de
+lado.
 
-4. INSTANCING. Llena los lados de
-árboles y hierba usando instancing:
-miles de copias en una sola orden de
-dibujo. Varía el tamaño, el giro y el
-tono para que no se repitan. Se tiene
-que ver esto: hay miles de árboles y
+4. INSTANCING. Llena los
+lados de árboles y hierba
+usando instancing: miles de
+copias en una sola orden de
+dibujo. Varía el tamaño, el
+giro y el tono para que no se
+repitan. Se tiene que ver
+esto: hay miles de árboles y
 la escena sigue yendo fluida.
 
-5. NUBES VOLUMÉTRICAS. Quita el fondo
-azul liso. Haz nubes volumétricas con
-ruido 3D, con la luz del sol
-atravesándolas, y que se reflejen en
-la pintura. Se tiene que ver esto: las
-nubes tienen zonas claras y oscuras, y
-se ven en el capó.
+5. NUBES VOLUMÉTRICAS. Quita
+el fondo azul liso. Haz nubes
+volumétricas con ruido 3D,
+con la luz del sol
+atravesándolas, y que se
+reflejen en la pintura. Se
+tiene que ver esto: las nubes
+tienen zonas claras y
+oscuras, y se ven en el capó.
 
-6. SHADOW MAP. Añade un shadow map
-desde el sol, con los bordes suaves.
-El coche tiene que tocar el suelo:
-sombra más oscura justo debajo. Se
-tiene que ver esto: el coche pisa la
-pista. Ya no parece que flote.
+6. SHADOW MAP. Añade un
+shadow map desde el sol, con
+los bordes suaves. El coche
+tiene que tocar el suelo:
+sombra más oscura justo
+debajo. Se tiene que ver
+esto: el coche pisa la pista.
+Ya no parece que flote.
 
-7. ILUMINACIÓN GLOBAL. Haz que la luz
-rebote: el cielo ilumina de azul las
-partes en sombra, y el asfalto
-devuelve luz cálida a los bajos del
-coche. Oscurece los huecos y las
-juntas. Se tiene que ver esto: las
-sombras tienen color y las juntas se
-marcan.
+7. ILUMINACIÓN GLOBAL. Haz
+que la luz rebote: el cielo
+ilumina de azul las partes en
+sombra, y el asfalto devuelve
+luz cálida a los bajos del
+coche. Oscurece los huecos y
+las juntas. Se tiene que ver
+esto: las sombras tienen
+color y las juntas se marcan.
 
-8. SCREEN SPACE REFLECTIONS. Haz que
-llueva y moja la pista. Usa screen
-space reflections para que el asfalto
-refleje el coche, los árboles y las
-luces. Que haya charcos y zonas menos
-mojadas. Se tiene que ver esto: los
-pilotos y los árboles se ven en el
-suelo.
+8. SCREEN SPACE REFLECTIONS.
+Haz que llueva y moja la
+pista. Usa screen space
+reflections para que el
+asfalto refleje el coche, los
+árboles y las luces. Que haya
+charcos y zonas menos
+mojadas. Se tiene que ver
+esto: los pilotos y los
+árboles se ven en el suelo.
 
-9. PARTÍCULAS. Añade partículas: el
-agua que levantan las ruedas de cada
-coche, la lluvia y las gotas. Que el
-coche de delante me tape la vista
-cuando voy pegado a él. Se tiene que
-ver esto: cada coche deja una nube de
-agua detrás.
+9. PARTÍCULAS. Añade
+partículas: el agua que
+levantan las ruedas de cada
+coche, la lluvia y las gotas.
+Que el coche de delante me
+tape la vista cuando voy
+pegado a él. Se tiene que ver
+esto: cada coche deja una
+nube de agua detrás.
 
-10. BLOOM. Añade bloom solo a lo que
-brilla de verdad: los pilotos y la luz
-de lluvia. Que se note un halo suave,
-sin quemar la imagen. Se tiene que ver
-esto: solo brillan las luces.
+10. BLOOM. Añade bloom solo a
+lo que brilla de verdad: los
+pilotos y la luz de lluvia.
+Que se note un halo suave,
+sin quemar la imagen. Se
+tiene que ver esto: solo
+brillan las luces.
 
-AL TERMINAR. Repasa la imagen entera y
-dime las tres cosas que más delatan
-que es falso. Corrígelas.
+AL TERMINAR. Repasa la imagen
+entera y dime las tres cosas
+que más delatan que es falso.
+Corrígelas.
 ```
 
 ## Lo que necesitas
@@ -130,11 +155,12 @@ que es falso. Corrígelas.
 Que sea fea da igual. Aquí solo importa que el coche avance y que la cámara lo siga.
 
 ```text
-Hazme una carrera en 3D con three.js,
-en vertical (1080×1920), para el
-navegador. La cámara va detrás del
-coche. De momento, todo con cajas de
-colores.
+Hazme una carrera en 3D con
+three.js, en vertical
+(1080×1920), para el
+navegador. La cámara va
+detrás del coche. De momento,
+todo con cajas de colores.
 ```
 
 # Las diez peticiones
@@ -144,12 +170,13 @@ colores.
 <img src="img/p1.jpg" alt="El coche después del paso 1, Blender" width="100%">
 
 ```text
-Cambia las cajas por un coche modelado
-de verdad en Blender: carrocería
-curva, luces, escapes, difusor y
-ruedas separadas para que giren.
-Expórtalo en GLB y cárgalo en la
-escena.
+Cambia las cajas por un coche
+modelado de verdad en
+Blender: carrocería curva,
+luces, escapes, difusor y
+ruedas separadas para que
+giren. Expórtalo en GLB y
+cárgalo en la escena.
 ```
 
 **Se tiene que ver:** Curvas limpias y cuatro ruedas que giran sobre su propio centro.
@@ -161,10 +188,11 @@ escena.
 <img src="img/p2.jpg" alt="El coche después del paso 2, PBR" width="100%">
 
 ```text
-Usa materiales PBR. La pintura,
-metálica y con capa de barniz. El
-carbono, con su trama. La goma, negra
-y mate. Que cada material refleje la
+Usa materiales PBR. La
+pintura, metálica y con capa
+de barniz. El carbono, con su
+trama. La goma, negra y mate.
+Que cada material refleje la
 luz a su manera.
 ```
 
@@ -177,9 +205,10 @@ luz a su manera.
 <img src="img/p3.jpg" alt="El coche después del paso 3, Normal map" width="100%">
 
 ```text
-Ponle al asfalto una textura con
-normal map, para que se vea el grano
-sin añadir polígonos. Añade marcas de
+Ponle al asfalto una textura
+con normal map, para que se
+vea el grano sin añadir
+polígonos. Añade marcas de
 neumático y juntas.
 ```
 
@@ -192,11 +221,12 @@ neumático y juntas.
 <img src="img/p4.jpg" alt="El coche después del paso 4, Instancing" width="100%">
 
 ```text
-Llena los lados de árboles y hierba
-usando instancing: miles de copias en
-una sola orden de dibujo. Varía el
-tamaño, el giro y el tono para que no
-se repitan.
+Llena los lados de árboles y
+hierba usando instancing:
+miles de copias en una sola
+orden de dibujo. Varía el
+tamaño, el giro y el tono
+para que no se repitan.
 ```
 
 **Se tiene que ver:** Hay miles de árboles y la escena sigue yendo fluida.
@@ -208,9 +238,10 @@ se repitan.
 <img src="img/p5.jpg" alt="El coche después del paso 5, Nubes volumétricas" width="100%">
 
 ```text
-Quita el fondo azul liso. Haz nubes
-volumétricas con ruido 3D, con la luz
-del sol atravesándolas, y que se
+Quita el fondo azul liso. Haz
+nubes volumétricas con ruido
+3D, con la luz del sol
+atravesándolas, y que se
 reflejen en la pintura.
 ```
 
@@ -223,9 +254,10 @@ reflejen en la pintura.
 <img src="img/p6.jpg" alt="El coche después del paso 6, Shadow map" width="100%">
 
 ```text
-Añade un shadow map desde el sol, con
-los bordes suaves. El coche tiene que
-tocar el suelo: sombra más oscura
+Añade un shadow map desde el
+sol, con los bordes suaves.
+El coche tiene que tocar el
+suelo: sombra más oscura
 justo debajo.
 ```
 
@@ -238,11 +270,12 @@ justo debajo.
 <img src="img/p7.jpg" alt="El coche después del paso 7, Iluminación global" width="100%">
 
 ```text
-Haz que la luz rebote: el cielo
-ilumina de azul las partes en sombra,
-y el asfalto devuelve luz cálida a los
-bajos del coche. Oscurece los huecos y
-las juntas.
+Haz que la luz rebote: el
+cielo ilumina de azul las
+partes en sombra, y el
+asfalto devuelve luz cálida a
+los bajos del coche. Oscurece
+los huecos y las juntas.
 ```
 
 **Se tiene que ver:** Las sombras tienen color y las juntas se marcan.
@@ -254,11 +287,13 @@ las juntas.
 <img src="img/p8.jpg" alt="El coche después del paso 8, Screen space reflections" width="100%">
 
 ```text
-Haz que llueva y moja la pista. Usa
-screen space reflections para que el
-asfalto refleje el coche, los árboles
-y las luces. Que haya charcos y zonas
-menos mojadas.
+Haz que llueva y moja la
+pista. Usa screen space
+reflections para que el
+asfalto refleje el coche, los
+árboles y las luces. Que haya
+charcos y zonas menos
+mojadas.
 ```
 
 **Se tiene que ver:** Los pilotos y los árboles se ven en el suelo.
@@ -270,10 +305,12 @@ menos mojadas.
 <img src="img/p9.jpg" alt="El coche después del paso 9, Partículas" width="100%">
 
 ```text
-Añade partículas: el agua que levantan
-las ruedas de cada coche, la lluvia y
-las gotas. Que el coche de delante me
-tape la vista cuando voy pegado a él.
+Añade partículas: el agua que
+levantan las ruedas de cada
+coche, la lluvia y las gotas.
+Que el coche de delante me
+tape la vista cuando voy
+pegado a él.
 ```
 
 **Se tiene que ver:** Cada coche deja una nube de agua detrás.
@@ -285,9 +322,10 @@ tape la vista cuando voy pegado a él.
 <img src="img/p10.jpg" alt="El coche después del paso 10, Bloom" width="100%">
 
 ```text
-Añade bloom solo a lo que brilla de
-verdad: los pilotos y la luz de
-lluvia. Que se note un halo suave, sin
+Añade bloom solo a lo que
+brilla de verdad: los pilotos
+y la luz de lluvia. Que se
+note un halo suave, sin
 quemar la imagen.
 ```
 
@@ -300,19 +338,21 @@ quemar la imagen.
 Repítelo dos o tres veces. Es donde más mejora.
 
 ```text
-Repasa la imagen entera y dime las
-tres cosas que más delatan que es
-falso. Corrígelas.
+Repasa la imagen entera y
+dime las tres cosas que más
+delatan que es falso.
+Corrígelas.
 ```
 
 ## Para sacarlo en vídeo
 
 ```text
-Graba la escena a 1080×1920 y 60
-imágenes por segundo, calculando cada
-fotograma por separado para que no
-haya tirones, y júntalo todo en un MP4
-con ffmpeg.
+Graba la escena a 1080×1920 y
+60 imágenes por segundo,
+calculando cada fotograma por
+separado para que no haya
+tirones, y júntalo todo en un
+MP4 con ffmpeg.
 ```
 
 ---
